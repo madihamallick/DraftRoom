@@ -1,7 +1,16 @@
 # Draftroom
 
-A lightweight document editor with SQLite persistence, basic rich-text formatting,
-`.txt` and `.md` import, and sharing between seeded demo users.
+A lightweight document editor with rich-text formatting, SQLite persistence,
+`.txt`/`.md` import, and sharing between seeded demo users.
+
+## Try the deployed app
+
+Open <https://draftroom-xzs5.onrender.com/>. Select `alice`, `bob`, or `carol`
+from the demo-user selector. Create a document, edit and save it, then share it
+with another demo user to see it under **Shared with me**.
+
+The user selector is mocked identity, not secure authentication. Do not use this
+demo for sensitive information.
 
 ## Run locally
 
@@ -14,28 +23,18 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-Open <http://127.0.0.1:8000>. The app creates `docs.db` in the current
-directory. Set `DB_PATH` to use a different SQLite file.
+Open <http://127.0.0.1:8000>. Set `DB_PATH` to choose the SQLite database
+location; the default is `docs.db` in the current directory.
 
-## Demo flow
+To run the automated tests:
 
-Choose `alice`, `bob`, or `carol` in the user selector. Create a document,
-edit and save it, then use **Share** to grant another demo user access.
-The sidebar separates owned and shared documents. The user selector is mocked
-identity, not secure authentication.
+```sh
+pytest
+```
 
-## Supported functionality
+## Scope
 
-- Create, rename, edit, save, and reopen documents.
-- Basic bold, italic, underline, headings, and lists.
-- Import `.txt` and `.md` files up to 1 MB.
-- Server-side HTML sanitization and SQLite persistence.
-
-Run automated tests with `pytest`.
-
-## Scope and limitations
-
-This demo does not provide real authentication, concurrent-edit conflict
-handling, unsharing, deletion, or `.docx` import. Shared users can edit
-documents, and simultaneous saves use last-write-wins behavior. Do not use
-this demo for sensitive documents.
+The app supports creating, editing, saving, reopening, and sharing documents;
+basic rich-text formatting; and `.txt`/`.md` imports up to 1 MB. It does not
+include real authentication, concurrent-edit conflict handling, unsharing,
+deletion, or `.docx` import. Saves use last-write-wins behavior.

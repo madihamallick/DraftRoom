@@ -1,7 +1,12 @@
-import os, tempfile
+import os, tempfile, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.environ["DB_PATH"] = tempfile.mktemp()
+
 from fastapi.testclient import TestClient
 from main import app
+
 c = TestClient(app)
 A, B, C = ({"X-User": u} for u in ("alice", "bob", "carol"))
 

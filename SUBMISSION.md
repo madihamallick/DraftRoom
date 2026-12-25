@@ -2,8 +2,8 @@
 Source (`main.py`, `static/`, `tests/`), Dockerfile, `requirements.txt`,
 `README.md`, `ARCHITECTURE.md`, and `AI_NOTE.md`.
 
-Live URL: Add the deployed application URL before submission.
-Video URL (also in `video.txt`): Add the public walkthrough link before submission.
+Live URL: https://draftroom-xzs5.onrender.com/
+Video URL (also in `video.txt`): Pending recording and publishing the walkthrough.
 
 Working: create, rename, rich-text editing, save/reopen, `.txt`/`.md` import,
 sharing, SQLite persistence, and server-side HTML sanitization.

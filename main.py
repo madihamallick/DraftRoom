@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 import markdown, nh3
 
 DB = os.getenv("DB_PATH", "docs.db")
+os.makedirs(os.path.dirname(os.path.abspath(DB)), exist_ok=True)
 USERS = ["alice", "bob", "carol"]  # seeded accounts, mocked auth
 TAGS = {"p", "br", "div", "b", "strong", "i", "em", "u", "h1", "h2", "h3", "ul", "ol", "li"}
 MAX_UPLOAD = 1_000_000
